@@ -17,6 +17,12 @@ class MyTextformfield extends StatelessWidget {
     return Padding(
       padding: EdgeInsetsGeometry.all(15.0),
       child: TextFormField(
+        controller: textEditingController,
+        style: TextStyle(
+          color: Colors.black,
+          fontWeight: FontWeight.bold,
+          fontSize: 18.0
+        ),
         obscureText: obscureText,
         decoration: InputDecoration(
           prefixIcon: prefixIcon,

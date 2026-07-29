@@ -8,22 +8,27 @@ class GoogleSigninButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 8),
+        margin: EdgeInsets.symmetric(horizontal: 20.0),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(15.0),
+             color: Colors.white,
+        ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SizedBox(
-              height: 60,
-              width: 60,
+              height: 50,
+              width: 50,
               child: Image.asset('google.png', fit: BoxFit.fill),
             ),
             SizedBox(width: 8),
             Text(
-              "Continue with Goolge",
+              "Continue with Google",
               style: TextStyle(
-                color: Colors.white,
-                fontSize: 25,
+                color: const Color.fromARGB(255, 134, 24, 154),
+                fontSize: 20,
                 fontWeight: FontWeight.bold,
               ),
             ),
