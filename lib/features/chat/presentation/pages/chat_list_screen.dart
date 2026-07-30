@@ -1,3 +1,4 @@
+import 'package:chat_app/features/auth/presentation/bloc/auth_state.dart';
 import 'package:chat_app/features/auth/presentation/widgets/my_textformfield.dart';
 import 'package:chat_app/features/chat/presentation/bloc/chat_bloc.dart';
 import 'package:chat_app/features/chat/presentation/bloc/chat_bloc_state.dart';
@@ -13,6 +14,12 @@ class ChatScreen extends StatefulWidget {
 
 class _ChatScreenState extends State<ChatScreen> {
   final TextEditingController searchTextController = TextEditingController();
+
+  @override
+  void dispose() {
+    super.dispose();
+    searchTextController.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -50,11 +57,7 @@ class _ChatScreenState extends State<ChatScreen> {
                           return Padding(
                             padding: const EdgeInsets.all(4),
                             child: ListTile(
-                              onTap: () {
-                                debugPrint(
-                                  "name: ${user.name}, Email ${user.email} , uid ${user.uid}, "
-                                );
-                              },
+                              onTap: () {},
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadiusGeometry.circular(
                                   12.0,
@@ -65,7 +68,7 @@ class _ChatScreenState extends State<ChatScreen> {
                               leading: CircleAvatar(
                                 backgroundColor: Colors.deepOrange,
                                 child: Text(
-                                  "User",
+                                  user.name[0].toUpperCase(),
                                   style: TextStyle(color: Colors.white),
                                 ),
                               ),
@@ -81,6 +84,8 @@ class _ChatScreenState extends State<ChatScreen> {
                           );
                         },
                       );
+                    } else if (state is ChatErrorState) {
+                      return Center(child: Text(state.errorMsg));
                     } else {
                       return Center(child: Text("Some Error Occured!"));
                     }
