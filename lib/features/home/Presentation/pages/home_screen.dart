@@ -1,9 +1,8 @@
-import 'package:chat_app/features/auth/presentation/bloc/auth_bloc.dart';
-import 'package:chat_app/features/auth/presentation/bloc/auth_event.dart';
-import 'package:chat_app/features/home/Presentation/widgets/account_delete_dailog.dart';
-import 'package:chat_app/features/home/Presentation/widgets/logout_dailog.dart';
+import 'package:chat_app/features/home/Presentation/pages/chat_screen.dart';
+import 'package:chat_app/features/home/Presentation/pages/profile_screen.dart';
+import 'package:chat_app/features/home/Presentation/pages/setting_screen.dart';
+import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -13,44 +12,32 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  int _screenNum = 0;
+  List<Widget> screens = [ChatScreen(), ProfileScreen(), SettingScreen()];
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("H o m e"),
-        centerTitle: true,
-        backgroundColor: Colors.grey,
-        actions: [
-          IconButton(
-            onPressed: () => showDialog(
-              context: context,
-              builder: (context) => LogoutDailog(
-                onPressed: () {
-                  context.read<AuthBloc>().add(LogoutEvent());
-                  Navigator.pop(context);
-                },
-              ),
-            ),
-            icon: Icon(Icons.logout, color: Colors.black, size: 30),
-          ),
-          IconButton(
-            onPressed: () {
-              showDialog(
-                context: context,
-                builder: (context) => AccountDeleteDailog(
-                  onPressed: () {
-                    context.read<AuthBloc>().add(AccoutDeleteEvent());
-                    Navigator.pop(context);
-                  },
-                ),
-              );
-            },
-            icon: Icon(Icons.delete),
-          ),
-          SizedBox(width: 15.0),
-        ],
+    return SafeArea(
+      child: Scaffold(
+        body: screens[_screenNum],
+        backgroundColor: Colors.pink[50],
+        bottomNavigationBar: CurvedNavigationBar(
+          buttonBackgroundColor: Colors.purple.shade300,
+          backgroundColor: Colors.pink.shade50,
+          color: Colors.purple.shade300,
+          animationDuration: Duration(milliseconds: 300),
+          items: [
+            Icon(Icons.chat_bubble_outline_rounded, size: 25),
+            Icon(Icons.person_outlined, size: 25),
+            Icon(Icons.settings_outlined, size: 25),
+          ],
+          onTap: (value) {
+            setState(() {
+              _screenNum = value;
+            });
+          },
+        ),
+      
       ),
-      backgroundColor: Colors.grey[900],
     );
   }
 }
