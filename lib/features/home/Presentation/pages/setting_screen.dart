@@ -25,9 +25,11 @@ class SettingScreen extends StatelessWidget {
         backgroundColor: Colors.grey[350],
       ),
       backgroundColor: Colors.pink.shade50,
-      body: Center(
+      body: Padding(
+        padding: const EdgeInsets.all(25.0),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             TextButton.icon(
               onPressed: () => showDialog(
@@ -44,13 +46,13 @@ class SettingScreen extends StatelessWidget {
             ),
            
            Padding(
-             padding: const EdgeInsets.symmetric(horizontal: 25),
+             padding: const EdgeInsets.all(10.0),
              child: Divider(
               color: Colors.grey,
               
              ),
            ),
-
+        
             TextButton.icon(
               onPressed: () {
                 showDialog(

@@ -1,6 +1,10 @@
 import 'package:chat_app/features/auth/domain/entities/app_user.dart';
+import 'package:equatable/equatable.dart';
 
-sealed class AuthState {}
+sealed class AuthState  extends Equatable{
+  @override
+  List<Object?> get props => [];
+}
 
 class AuthInitState extends AuthState {}
 
@@ -9,6 +13,8 @@ class AuthLoadingState extends AuthState {}
 class AuthenticateState extends AuthState {
   final AppUser user;
   AuthenticateState({required this.user});
+  @override
+  List<Object?> get props => [user];
 }
 
 class UnAuthenticateState extends AuthState {}
@@ -16,4 +22,6 @@ class UnAuthenticateState extends AuthState {}
 class AuthErrorState extends AuthState {
   final String errorMsg;
   AuthErrorState({required this.errorMsg});
+  @override
+  List<Object?> get props => [errorMsg];
 }

@@ -6,7 +6,7 @@ import 'package:chat_app/features/auth/presentation/widgets/my_button.dart';
 import 'package:chat_app/features/auth/presentation/widgets/my_divider.dart';
 import 'package:chat_app/features/auth/presentation/widgets/my_textformfield.dart';
 import 'package:chat_app/features/auth/presentation/widgets/reset_password_box.dart';
-import 'package:chat_app/shared/mysnackbar.dart';
+import 'package:chat_app/mysnackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
