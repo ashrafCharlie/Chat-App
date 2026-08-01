@@ -1,9 +1,9 @@
 import 'package:chat_app/features/auth/data/models/app_user_model.dart';
-import 'package:chat_app/features/chat/data/datasource/chat_remote_data_source.dart';
+import 'package:chat_app/features/chat/data/datasource/chat_list_data_source/chat_list_remote_data_source.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
-class ChatRemoteDataSourceImpl implements ChatRemoteDataSource {
+class ChatListRemoteDataSourceImpl implements ChatRemoteDataSource {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final FirebaseAuth _auth = FirebaseAuth.instance;
 

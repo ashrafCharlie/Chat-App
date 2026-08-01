@@ -7,7 +7,7 @@ class AuthRepoImpl implements AuthRepo {
   AuthRepoImpl({required this.remote});
 
   @override
-  Future<AppUser?> getCurrentser() async {
+  Future<AppUser?> getCurrentUser() async {
     return await remote.getCurrentser();
   }
 

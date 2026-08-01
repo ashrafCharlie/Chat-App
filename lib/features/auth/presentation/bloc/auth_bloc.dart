@@ -10,7 +10,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<CheckAuthStatusEvent>((event, emit) async {
       emit(AuthLoadingState());
       try {
-        final user = await authRepo.getCurrentser();
+        final user = await authRepo.getCurrentUser();
         if (user == null) {
           emit(UnAuthenticateState());
         } else {

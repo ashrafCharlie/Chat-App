@@ -1,18 +1,23 @@
-import 'package:chat_app/features/auth/presentation/bloc/auth_state.dart';
+import 'package:chat_app/features/auth/domain/repositories/auth_repo.dart';
 import 'package:chat_app/features/auth/presentation/widgets/my_textformfield.dart';
-import 'package:chat_app/features/chat/presentation/bloc/chat_bloc.dart';
-import 'package:chat_app/features/chat/presentation/bloc/chat_bloc_state.dart';
+import 'package:chat_app/features/chat/domain/repository/chat_room_repo.dart';
+import 'package:chat_app/features/chat/presentation/blocs/chat_list_bloc/chat_bloc.dart';
+import 'package:chat_app/features/chat/presentation/blocs/chat_list_bloc/chat_bloc_state.dart';
+import 'package:chat_app/features/chat/presentation/blocs/chat_room_bloc/chat_room_bloc.dart';
+import 'package:chat_app/features/chat/presentation/pages/chat_screen.dart';
+import 'package:chat_app/features/chat/presentation/utils/chat_utils.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class ChatScreen extends StatefulWidget {
-  const ChatScreen({super.key});
+class ChatListScreen extends StatefulWidget {
+  const ChatListScreen({super.key});
 
   @override
-  State<ChatScreen> createState() => _ChatScreenState();
+  State<ChatListScreen> createState() => _ChatScreenState();
 }
 
-class _ChatScreenState extends State<ChatScreen> {
+class _ChatScreenState extends State<ChatListScreen> {
   final TextEditingController searchTextController = TextEditingController();
 
   @override
@@ -41,11 +46,11 @@ class _ChatScreenState extends State<ChatScreen> {
 
               //userlist
               Expanded(
-                child: BlocBuilder<ChatBloc, ChatBlocState>(
+                child: BlocBuilder<ChatBloc, ChatListBlocState>(
                   builder: (context, state) {
-                    if (state is ChatLoadingState) {
+                    if (state is ChatListLoadingState) {
                       return Center(child: CircularProgressIndicator());
-                    } else if (state is ChatLoadedState) {
+                    } else if (state is ChatListLoadedState) {
                       final usersList = state.chatList;
                       if (usersList.isEmpty) {
                         return Center(child: Text("No user found!"));
@@ -57,7 +62,26 @@ class _ChatScreenState extends State<ChatScreen> {
                           return Padding(
                             padding: const EdgeInsets.all(4),
                             child: ListTile(
-                              onTap: () {},
+                              onTap: () {
+                                final String roomId = ChatUtils.generateRoomId(
+                                  FirebaseAuth.instance.currentUser!.uid,
+                                  user.uid,
+                                );
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => BlocProvider(
+                                      create: (context) => ChatRoomBloc(
+                                        chatRoomRepo: context.read<ChatRoomRepo>(),
+                                      authRepo: context.read<AuthRepo>()),
+                                      child: ChatScreen(
+                                        roomId: roomId,
+                                        receiver: user,
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              },
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadiusGeometry.circular(
                                   12.0,
@@ -84,7 +108,7 @@ class _ChatScreenState extends State<ChatScreen> {
                           );
                         },
                       );
-                    } else if (state is ChatErrorState) {
+                    } else if (state is ChatListErrorState) {
                       return Center(child: Text(state.errorMsg));
                     } else {
                       return Center(child: Text("Some Error Occured!"));

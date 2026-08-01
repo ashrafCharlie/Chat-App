@@ -58,7 +58,7 @@ class MyApp extends StatelessWidget {
                 );
               }
               if (state is AuthenticateState) {
-                return HomeScreen(chatListRepo: context.read<ChatListRepo>());
+                return HomeScreen();
               } else {
                 return SwitchPage();
               }
