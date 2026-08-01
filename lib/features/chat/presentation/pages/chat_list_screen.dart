@@ -4,9 +4,9 @@ import 'package:chat_app/features/chat/domain/repository/chat_room_repo.dart';
 import 'package:chat_app/features/chat/presentation/blocs/chat_list_bloc/chat_bloc.dart';
 import 'package:chat_app/features/chat/presentation/blocs/chat_list_bloc/chat_bloc_state.dart';
 import 'package:chat_app/features/chat/presentation/blocs/chat_room_bloc/chat_room_bloc.dart';
+import 'package:chat_app/features/chat/presentation/blocs/chat_room_bloc/chat_room_bloc_event.dart';
 import 'package:chat_app/features/chat/presentation/pages/chat_screen.dart';
 import 'package:chat_app/features/chat/presentation/utils/chat_utils.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -62,9 +62,12 @@ class _ChatScreenState extends State<ChatListScreen> {
                           return Padding(
                             padding: const EdgeInsets.all(4),
                             child: ListTile(
-                              onTap: () {
+                              onTap: () async {
+                                final authrepo = context.read<AuthRepo>();
+                                final getCurrentUser = await authrepo
+                                    .getCurrentUser();
                                 final String roomId = ChatUtils.generateRoomId(
-                                  FirebaseAuth.instance.currentUser!.uid,
+                                  getCurrentUser!.uid,
                                   user.uid,
                                 );
                                 Navigator.push(
@@ -72,9 +75,12 @@ class _ChatScreenState extends State<ChatListScreen> {
                                   MaterialPageRoute(
                                     builder: (context) => BlocProvider(
                                       create: (context) => ChatRoomBloc(
-                                        chatRoomRepo: context.read<ChatRoomRepo>(),
-                                      authRepo: context.read<AuthRepo>()),
+                                        chatRoomRepo: context
+                                            .read<ChatRoomRepo>(),
+                                        authRepo: authrepo,
+                                      )..add(MessageFetchEvent(roomId: roomId)),
                                       child: ChatScreen(
+                                        currentUser: getCurrentUser,
                                         roomId: roomId,
                                         receiver: user,
                                       ),

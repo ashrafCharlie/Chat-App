@@ -1,24 +1,25 @@
 import 'package:chat_app/features/auth/domain/entities/app_user.dart';
+import 'package:chat_app/features/chat/presentation/blocs/chat_list_bloc/chat_bloc_state.dart';
 import 'package:chat_app/features/chat/presentation/blocs/chat_room_bloc/chat_room_bloc.dart';
 import 'package:chat_app/features/chat/presentation/blocs/chat_room_bloc/chat_room_bloc_event.dart';
 import 'package:chat_app/features/chat/presentation/blocs/chat_room_bloc/chat_room_bloc_state.dart';
+import 'package:chat_app/features/chat/presentation/widgets/message_bubble.dart';
 import 'package:chat_app/features/chat/presentation/widgets/message_textfield.dart';
 import 'package:chat_app/shared/show_snackbar.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ChatScreen extends StatefulWidget {
   final String roomId;
   final AppUser receiver;
-  const ChatScreen({super.key, required this.receiver, required this.roomId});
+  final AppUser currentUser;
+  const ChatScreen({super.key, required this.receiver, required this.roomId,required this.currentUser});
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();
 }
 
 class _ChatScreenState extends State<ChatScreen> {
-  final FirebaseAuth _auth = FirebaseAuth.instance;
   final TextEditingController messageController = TextEditingController();
   @override
   void dispose() {
@@ -65,37 +66,64 @@ class _ChatScreenState extends State<ChatScreen> {
       ),
       body: BlocListener<ChatRoomBloc, ChatRoomBlocState>(
         listener: (context, state) {
-          if (state is MessageSentSuccessState) {
-            messageController.clear();
-          }
           if (state is ChatRoomErrorState) {
             showSnacBar(text: state.errorMsg, context: context);
           }
         },
         child: SafeArea(
-          child: Column(
-            children: [
-              //messages
-              Expanded(child: Text("messages")),
+          child: Padding(
+            padding: const EdgeInsets.all(15.0),
+            child: Column(
+              children: [
+                //messages
+                Expanded(
+                  child: BlocBuilder<ChatRoomBloc, ChatRoomBlocState>(
+                    builder: (context, state) {
+                      if (state is ChatListLoadingState) {
+                        return Center(child: CircularProgressIndicator());
+                      } else if (state is ChatRoomLoadedState) {
+                        final messageList = state.messages;
+                        if (messageList.isEmpty) {
+                          return Center(
+                            child: Text(
+                              "Start Conversation....",
+                              style: TextStyle(
+                                color: Colors.deepPurple,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 25,
+                              ),
+                            ),
+                          );
+                        }
+                        return MessageBubble(messageList: messageList,currentUser: widget.currentUser,);
+                      } else if (state is ChatRoomErrorState) {
+                        return Center(child: Text("Error : ${state.errorMsg}"));
+                      }
+                      return SizedBox();
+                    },
+                  ),
+                ),
 
-              //message send input box
-              MessageTextfield(
-                messageController: messageController,
-                onPressed: () {
-                  final message = messageController.text.trim();
+                //message send input box
+                MessageTextfield(
+                  messageController: messageController,
+                  onPressed: () {
+                    final message = messageController.text.trim();
+                    if (message.isEmpty) return;
+                    messageController.clear();
 
-                  if (message.isEmpty) return;
-
-                  context.read<ChatRoomBloc>()..add(
-                    MessageSendEvent(
-                      message: message,
-                      receiverId: widget.receiver.uid,
-                      roomId: widget.roomId,
-                    ),
-                  );
-                },
-              ),
-            ],
+                    // ignore: avoid_single_cascade_in_expression_statements
+                    context.read<ChatRoomBloc>()..add(
+                      MessageSendEvent(
+                        message: message,
+                        receiverId: widget.receiver.uid,
+                        roomId: widget.roomId,
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),

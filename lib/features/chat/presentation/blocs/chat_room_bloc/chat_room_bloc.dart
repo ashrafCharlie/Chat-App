@@ -27,7 +27,22 @@ class ChatRoomBloc extends Bloc<ChatRoomBlocEvent, ChatRoomBlocState> {
             sendTime: DateTime.now(),
           ),
         );
-        emit(MessageSentSuccessState());
+      } catch (e) {
+        emit(ChatRoomErrorState(errorMsg: e.toString()));
+      }
+    });
+
+    //fetch messages
+    on<MessageFetchEvent>((event, emit) async {
+      emit(ChatRoomLoadingState());
+      try {
+        await emit.forEach(
+          chatRoomRepo.fetchMessages(event.roomId),
+          onData: ((messages) {
+            return ChatRoomLoadedState(messages: messages);
+          }),
+          onError: (error, stackTrace) => ChatRoomErrorState(errorMsg: error.toString()),
+        );
       } catch (e) {
         emit(ChatRoomErrorState(errorMsg: e.toString()));
       }

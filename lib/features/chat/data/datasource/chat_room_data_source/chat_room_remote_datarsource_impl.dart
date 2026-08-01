@@ -20,4 +20,23 @@ class ChatRoomRemoteImpl implements ChatRoomRemote {
       throw Exception("Message Send failed: $e");
     }
   }
+
+  @override
+  Stream<List<MessageModel>> fetchMessages(String roomId) {
+    try {
+     return _firestore
+          .collection('chat_rooms')
+          .doc(roomId)
+          .collection('messages')
+          .orderBy('sendTime',descending: true)
+          .snapshots()
+          .map((snapshot) {
+            return snapshot.docs.map(
+              (doc)=>MessageModel.fromMap(doc.data(), doc.id)
+            ).toList();
+          });
+    } catch (e) {
+      throw Exception("Some error Occured: $e");
+    }
+  }
 }

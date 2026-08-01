@@ -11,4 +11,9 @@ class ChatRoomRepoImpl implements ChatRoomRepo {
     final model = MessageModel.fromEntity(message);
     await remote.sendMessage(model);
   }
+
+  @override
+  Stream<List<Message>> fetchMessages(String roomId) {
+   return remote.fetchMessages(roomId);
+  }
 }

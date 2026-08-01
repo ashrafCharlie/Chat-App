@@ -26,10 +26,10 @@ class MessageTextfield extends StatelessWidget {
         enabledBorder: OutlineInputBorder(
           borderSide: BorderSide(color: Colors.pink.shade50),
         ),
-        suffix: IconButton(
+        suffix:IconButton(
           onPressed: onPressed,
           icon: Icon(Icons.send, color: Colors.blue),
-        ),
+        )
       ),
     );
   }

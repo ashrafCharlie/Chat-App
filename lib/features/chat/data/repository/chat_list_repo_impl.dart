@@ -9,4 +9,6 @@ class ChatListRepoImpl implements ChatListRepo {
   Stream<List<AppUser>> getAllUser() {
     return remote.getAlluser();
   }
+
+  
 }
