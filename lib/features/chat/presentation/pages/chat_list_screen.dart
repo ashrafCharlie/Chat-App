@@ -1,8 +1,8 @@
 import 'package:chat_app/features/auth/domain/repositories/auth_repo.dart';
 import 'package:chat_app/features/auth/presentation/widgets/my_textformfield.dart';
 import 'package:chat_app/features/chat/domain/repository/chat_room_repo.dart';
-import 'package:chat_app/features/chat/presentation/blocs/chat_list_bloc/chat_bloc.dart';
-import 'package:chat_app/features/chat/presentation/blocs/chat_list_bloc/chat_bloc_state.dart';
+import 'package:chat_app/features/chat/presentation/blocs/chat_list_bloc/chat_list_bloc.dart';
+import 'package:chat_app/features/chat/presentation/blocs/chat_list_bloc/chat_list_bloc_state.dart';
 import 'package:chat_app/features/chat/presentation/blocs/chat_room_bloc/chat_room_bloc.dart';
 import 'package:chat_app/features/chat/presentation/blocs/chat_room_bloc/chat_room_bloc_event.dart';
 import 'package:chat_app/features/chat/presentation/pages/chat_screen.dart';
@@ -46,7 +46,7 @@ class _ChatScreenState extends State<ChatListScreen> {
 
               //userlist
               Expanded(
-                child: BlocBuilder<ChatBloc, ChatListBlocState>(
+                child: BlocBuilder<ChatListBloc, ChatListBlocState>(
                   builder: (context, state) {
                     if (state is ChatListLoadingState) {
                       return Center(child: CircularProgressIndicator());

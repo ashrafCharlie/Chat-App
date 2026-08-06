@@ -1,4 +1,5 @@
 import 'package:chat_app/features/chat/data/datasource/chat_room_data_source/chat_room_remote_datasource.dart';
+import 'package:chat_app/features/chat/data/model/chat_room_model.dart';
 import 'package:chat_app/features/chat/data/model/message_model.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
@@ -8,10 +9,8 @@ class ChatRoomRemoteImpl implements ChatRoomRemote {
   @override
   Future<void> sendMessage(MessageModel message) async {
     try {
-      //create room ref
       final roomRef = _firestore.collection('chat_rooms').doc(message.roomId);
       final doc = await roomRef.get();
-      //check if doc exist
       if (!doc.exists) {
         await roomRef.set({});
       }
@@ -20,6 +19,7 @@ class ChatRoomRemoteImpl implements ChatRoomRemote {
       throw Exception("Message Send failed: $e");
     }
   }
+
 
   @override
   Stream<List<MessageModel>> fetchMessages(String roomId) {
@@ -37,6 +37,21 @@ class ChatRoomRemoteImpl implements ChatRoomRemote {
           });
     } catch (e) {
       throw Exception("Some error Occured: $e");
+    }
+  }
+
+  @override
+  Future<void> updateChatRoom(ChatRoomModel chatRoomModel) async {
+    try{
+      final roomRef = _firestore.collection('chat_rooms').doc(chatRoomModel.roomId);
+      final doc = await roomRef.get();
+      if(!doc.exists){
+        await roomRef.set(chatRoomModel.toMap());
+      }else{
+        await roomRef.update(chatRoomModel.toMap());
+      }
+    }catch(e){
+      throw Exception('Error is : $e');
     }
   }
 }

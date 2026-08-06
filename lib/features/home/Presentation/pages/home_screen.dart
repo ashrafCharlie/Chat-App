@@ -1,7 +1,7 @@
 
 import 'package:chat_app/features/chat/domain/repository/chat_list_repo.dart';
-import 'package:chat_app/features/chat/presentation/blocs/chat_list_bloc/chat_bloc.dart';
-import 'package:chat_app/features/chat/presentation/blocs/chat_list_bloc/chat_bloc_event.dart';
+import 'package:chat_app/features/chat/presentation/blocs/chat_list_bloc/chat_list_bloc.dart';
+import 'package:chat_app/features/chat/presentation/blocs/chat_list_bloc/chat_list_bloc_event.dart';
 import 'package:chat_app/features/chat/presentation/pages/chat_list_screen.dart';
 import 'package:chat_app/features/home/Presentation/pages/profile_screen.dart';
 import 'package:chat_app/features/home/Presentation/pages/setting_screen.dart';
@@ -24,14 +24,13 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
      screens = [
       BlocProvider(
-        create: (context) => ChatBloc(chatRepo: context.read<ChatListRepo>())..add(ChatListLoadEvent()),
+        create: (context) => ChatListBloc(chatListRepo: context.read<ChatListRepo>())..add(ChatListLoadEvent()),
         child: ChatListScreen(),
       ),
       ProfileScreen(),
       SettingScreen(),
     ];
   }
-
   @override
   Widget build(BuildContext context) {
     return SafeArea(

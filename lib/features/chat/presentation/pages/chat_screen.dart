@@ -1,5 +1,5 @@
 import 'package:chat_app/features/auth/domain/entities/app_user.dart';
-import 'package:chat_app/features/chat/presentation/blocs/chat_list_bloc/chat_bloc_state.dart';
+import 'package:chat_app/features/chat/presentation/blocs/chat_list_bloc/chat_list_bloc_state.dart';
 import 'package:chat_app/features/chat/presentation/blocs/chat_room_bloc/chat_room_bloc.dart';
 import 'package:chat_app/features/chat/presentation/blocs/chat_room_bloc/chat_room_bloc_event.dart';
 import 'package:chat_app/features/chat/presentation/blocs/chat_room_bloc/chat_room_bloc_state.dart';

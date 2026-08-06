@@ -33,6 +33,8 @@ class MessageModel extends Message {
       sendTime: (map['sendTime'] as Timestamp).toDate(),
     );
   }
+
+  
   //for Entites to model
   factory MessageModel.fromEntity(Message message) {
     return MessageModel(
