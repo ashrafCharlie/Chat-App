@@ -1,8 +1,9 @@
 
-import 'package:chat_app/features/chat/domain/repository/chat_list_repo.dart';
-import 'package:chat_app/features/chat/presentation/blocs/chat_list_bloc/chat_list_bloc.dart';
-import 'package:chat_app/features/chat/presentation/blocs/chat_list_bloc/chat_list_bloc_event.dart';
-import 'package:chat_app/features/chat/presentation/pages/chat_list_screen.dart';
+import 'package:chat_app/features/auth/domain/entities/app_user.dart';
+import 'package:chat_app/features/auth/domain/repositories/auth_repo.dart';
+import 'package:chat_app/features/chat_list/domain/repository/chat_list_repo.dart';
+import 'package:chat_app/features/chat_list/presentation/bloc/cha_list_bloc.dart';
+import 'package:chat_app/features/chat_list/presentation/pages/chat_list_screen.dart';
 import 'package:chat_app/features/home/Presentation/pages/profile_screen.dart';
 import 'package:chat_app/features/home/Presentation/pages/setting_screen.dart';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
@@ -10,7 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  final AuthRepo authRepo;
+  const HomeScreen({super.key,required this.authRepo});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -18,21 +20,37 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _screenNum = 0;
- late final List<Widget> screens;
+   AppUser?  currentUser;
+
+   void _getcurrentUser() async {
+  currentUser = await widget.authRepo.getCurrentUser();
+  setState(() {});
+ }
+
+
+ 
   @override
   void initState() {
     super.initState();
-     screens = [
-      BlocProvider(
-        create: (context) => ChatListBloc(chatListRepo: context.read<ChatListRepo>())..add(ChatListLoadEvent()),
-        child: ChatListScreen(),
-      ),
-      ProfileScreen(),
-      SettingScreen(),
-    ];
+    _getcurrentUser();
+    
   }
   @override
   Widget build(BuildContext context) {
+    if(currentUser == null){
+      return Scaffold(
+        body: Center(
+          child: CircularProgressIndicator(),
+        ),
+      );
+    }
+     final List  screens = [
+      BlocProvider(
+        create: (context) => ChatListBloc(chatListRepo: context.read<ChatListRepo>()),
+        child: ChatListScreen(currentUser:currentUser! ,)),
+      ProfileScreen(),
+      SettingScreen(),
+    ];
     return SafeArea(
       child: Scaffold(
         body: screens[_screenNum],

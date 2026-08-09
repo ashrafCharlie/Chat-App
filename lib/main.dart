@@ -5,12 +5,9 @@ import 'package:chat_app/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:chat_app/features/auth/presentation/bloc/auth_event.dart';
 import 'package:chat_app/features/auth/presentation/bloc/auth_state.dart';
 import 'package:chat_app/features/auth/presentation/widgets/switch_page.dart';
-import 'package:chat_app/features/chat/data/datasource/chat_list_data_source/chat_list_remote_data_source_impl.dart';
-import 'package:chat_app/features/chat/data/datasource/chat_room_data_source/chat_room_remote_datarsource_impl.dart';
-import 'package:chat_app/features/chat/data/repository/chat_list_repo_impl.dart';
-import 'package:chat_app/features/chat/data/repository/chat_room_repo_impl.dart';
-import 'package:chat_app/features/chat/domain/repository/chat_list_repo.dart';
-import 'package:chat_app/features/chat/domain/repository/chat_room_repo.dart';
+import 'package:chat_app/features/chat_list/data/data_source/chatlist_remote_data_source_impl.dart';
+import 'package:chat_app/features/chat_list/data/repository/chat_list_repo_impl.dart';
+import 'package:chat_app/features/chat_list/domain/repository/chat_list_repo.dart';
 import 'package:chat_app/firebase_options.dart';
 import 'package:chat_app/features/home/Presentation/pages/home_screen.dart';
 import 'package:chat_app/shared/show_snackbar.dart';
@@ -34,12 +31,9 @@ class MyApp extends StatelessWidget {
         //auth dependency inject
         RepositoryProvider<AuthRepo>(create: (context) => AuthRepoImpl(remote: AuthRemoteDataSourceimpl())),
 
-        //chatList dependency inject
-        RepositoryProvider<ChatListRepo>(create: (context) => ChatListRepoImpl(
-          remote: ChatListRemoteDataSourceImpl())),
-
-        //chatRoom dependency inject
-        RepositoryProvider<ChatRoomRepo>(create: (context) =>ChatRoomRepoImpl(remote: ChatRoomRemoteImpl()) ,)
+        //chatlist  dependency inject
+        RepositoryProvider<ChatListRepo>(create: (context) => ChatListRepoImpl(remote: ChatlistRemoteDataSourceImpl()),)
+       
       ],
       child: MultiBlocProvider(
         providers: [
@@ -58,7 +52,7 @@ class MyApp extends StatelessWidget {
                 );
               }
               if (state is AuthenticateState) {
-                return HomeScreen();
+                return HomeScreen(authRepo: context.read<AuthRepo>(),);
               } else {
                 return SwitchPage();
               }
