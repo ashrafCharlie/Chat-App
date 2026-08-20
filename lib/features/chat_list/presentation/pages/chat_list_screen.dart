@@ -41,19 +41,29 @@ class _ChatScreenState extends State<ChatListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      floatingActionButton:GestureDetector(
+        onTap: (){
+          
+        },
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.blue,
+            borderRadius: BorderRadius.circular(15.0)
+          ), 
+          padding: EdgeInsets.all(10.0),
+          child: Text("Start A New Chat",style: TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),),
+        ),
+      ),
       backgroundColor: Colors.pink.shade50,
       body: Padding(
         padding: EdgeInsets.all(15.0),
         child: Center(
           child: Column(
             children: [
-              //search box
-              MyTextformfield(
-                textEditingController: searchTextController,
-                hintText: "Search User...",
-                prefixIcon: Icon(Icons.search, size: 30, color: Colors.white),
-              ),
-
+              
               SizedBox(height: 10),
 
               //userlist

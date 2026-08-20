@@ -10,7 +10,7 @@ class ChatRoomRepoImpl implements ChatRoomRepo {
   Future<void> sendMessage(Message message) async {
     final messageModel = MessageModel.fromEntity(message);
     await remote.sendMessage(messageModel);
-  //   final chatRoom = ChatRoomEntities(
+  //   final chatRoom = ChatRoom(
   //     roomId: messageModel.roomId, 
   //     lastMessage: messageModel.message,
   //      lastSenderId: messageModel.senderId,

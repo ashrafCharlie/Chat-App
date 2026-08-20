@@ -1,4 +1,5 @@
 import 'package:chat_app/features/chat_room/data/datasource/chat_room_data_source/chat_room_remote_datasource.dart';
+import 'package:chat_app/features/chat_list/data/model/chat_room_model.dart';
 import 'package:chat_app/features/chat_room/data/model/message_model.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
@@ -39,5 +40,18 @@ class ChatRoomRemoteImpl implements ChatRoomRemote {
     }
   }
 
-
+  @override
+  Future<void> updateChatRoom(ChatRoomModel chatRoomModel) async {
+    try{
+      final roomRef = _firestore.collection('chat_rooms').doc(chatRoomModel.roomId);
+      final doc = await roomRef.get();
+      if(!doc.exists){
+        await roomRef.set(chatRoomModel.toMap());
+      }else{
+        await roomRef.update(chatRoomModel.toMap());
+      }
+    }catch(e){
+      throw Exception('Error is : $e');
+    }
+  }
 }
