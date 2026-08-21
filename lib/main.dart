@@ -8,6 +8,9 @@ import 'package:chat_app/features/auth/presentation/widgets/switch_page.dart';
 import 'package:chat_app/features/chat_list/data/data_source/chatlist_remote_data_source_impl.dart';
 import 'package:chat_app/features/chat_list/data/repository/chat_list_repo_impl.dart';
 import 'package:chat_app/features/chat_list/domain/repository/chat_list_repo.dart';
+import 'package:chat_app/features/users/data/datasource/userlist_remote_datasource_impl.dart';
+import 'package:chat_app/features/users/data/repository/userlist_repo_impl.dart';
+import 'package:chat_app/features/users/domain/repository/userlist_repo.dart';
 import 'package:chat_app/firebase_options.dart';
 import 'package:chat_app/features/home/Presentation/pages/home_screen.dart';
 import 'package:chat_app/shared/show_snackbar.dart';
@@ -32,7 +35,12 @@ class MyApp extends StatelessWidget {
         RepositoryProvider<AuthRepo>(create: (context) => AuthRepoImpl(remote: AuthRemoteDataSourceimpl())),
 
         //chatlist  dependency inject
-        RepositoryProvider<ChatListRepo>(create: (context) => ChatListRepoImpl(remote: ChatlistRemoteDataSourceImpl()),)
+        RepositoryProvider<ChatListRepo>(create: (context) => ChatListRepoImpl(remote: ChatlistRemoteDataSourceImpl()),),
+
+        //user list dependency inject 
+        RepositoryProvider<UserlistRepo>(create: (context) => UserlistRepoImpl(remote: UserlistRemoteDatasourceImpl()), )
+
+
        
       ],
       child: MultiBlocProvider(
