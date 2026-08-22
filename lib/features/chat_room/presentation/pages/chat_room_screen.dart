@@ -62,40 +62,30 @@ class _ChatScreenState extends State<ChatScreen> {
           SizedBox(width: 15),
         ],
       ),
-      body: BlocListener<ChatRoomBloc, ChatRoomBlocState>(
-        listener: (context, state) {
-          if (state is ChatRoomErrorState) {
-            showSnacBar(text: state.errorMsg, context: context);
-          }
-        },
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(15.0),
-            child: Column(
-              children: [
-                //messages
-                
-
-                //message send input box
-                MessageTextfield(
-                  messageController: messageController,
-                  onPressed: () {
-                    final message = messageController.text.trim();
-                    if (message.isEmpty) return;
-                    messageController.clear();
-
-                    // ignore: avoid_single_cascade_in_expression_statements
-                    context.read<ChatRoomBloc>()..add(
-                      MessageSendEvent(
-                        message: message,
-                        receiverId: widget.receiver.uid,
-                        roomId: widget.roomId,
-                      ),
-                    );
-                  },
-                ),
-              ],
-            ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(15.0),
+          child: Column(
+            children: [
+              //messages
+              Expanded(child: Text("Masseges")),
+              //message send input box
+              MessageTextfield(
+                messageController: messageController,
+                onPressed: () {
+                  final message = messageController.text.trim();
+                  if (message.isEmpty) return;
+                  messageController.clear();
+                  context.read<ChatRoomBloc>()..add(
+                    MessageSendEvent(
+                      message: message,
+                      receiverId: widget.receiver.uid,
+                      roomId: widget.roomId,
+                    ),
+                  );
+                },
+              ),
+            ],
           ),
         ),
       ),

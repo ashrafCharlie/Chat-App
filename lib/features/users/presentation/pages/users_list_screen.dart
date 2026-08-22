@@ -1,4 +1,7 @@
 import 'package:chat_app/features/auth/domain/entities/app_user.dart';
+import 'package:chat_app/features/chat_room/presentation/pages/chat_room_route.dart';
+import 'package:chat_app/features/chat_room/presentation/pages/chat_room_screen.dart';
+import 'package:chat_app/features/chat_room/presentation/utils/chat_utils.dart';
 import 'package:chat_app/features/users/presentation/cubit/user_list_cubit.dart';
 import 'package:chat_app/features/users/presentation/cubit/user_list_cubit_state.dart';
 import 'package:flutter/material.dart';
@@ -43,7 +46,12 @@ class _UsersListState extends State<UsersList> {
                 itemCount: userList.length,
                 itemBuilder: (context, index) {
                   final user = userList[index];
+                  final roomId = ChatUtils.generateRoomId(widget.currentUser.uid, user.uid);
                   return ListTile(
+                    onTap: () => Navigator.push(context,
+                     MaterialPageRoute(
+                      builder: (context) => ChatRoomRoute(
+                        selectedUser: user, roomId: roomId, currentUser: widget.currentUser),)),
                     leading: CircleAvatar(
                       backgroundColor: Colors.deepOrangeAccent,
                       child: Text(user.name[0].toUpperCase()),
