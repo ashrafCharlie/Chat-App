@@ -6,19 +6,35 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 class ChatRoomRemoteImpl implements ChatRoomRemote {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  @override
-  Future<void> sendMessage(MessageModel message) async {
-    try {
-      final roomRef = _firestore.collection('chat_rooms').doc(message.roomId);
-      final doc = await roomRef.get();
-      if (!doc.exists) {
-        await roomRef.set({});
-      }
-      await roomRef.collection('messages').add(message.toMap());
-    } catch (e) {
-      throw Exception("Message Send failed: $e");
-    }
+@override
+Future<void> sendMessage(MessageModel message) async {
+  try {
+    final roomRef =
+        _firestore.collection('chat_rooms').doc(message.roomId);
+
+    await roomRef.set(
+      {
+        'roomId': message.roomId,
+        'participants': [
+          message.senderId,
+          message.receiverId,
+        ],
+        'lastMessage': message.message,
+        'lastSenderId': message.senderId,
+        'lastMessageTime': Timestamp.fromDate(
+          message.sendTime,
+        ),
+      },
+      SetOptions(merge: true),
+    );
+
+    await roomRef
+        .collection('messages')
+        .add(message.toMap());
+  } catch (e) {
+    throw Exception("Message Send failed: $e");
   }
+}
 
 
   @override

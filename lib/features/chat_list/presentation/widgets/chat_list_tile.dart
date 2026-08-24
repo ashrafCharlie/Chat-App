@@ -4,14 +4,16 @@ class ChatListTile extends StatelessWidget {
   final String userName;
   final String lastMessage;
   final DateTime lastMessageTime;
+  final  void Function()? onTap;
 
-  const ChatListTile({super.key,required this.userName, required this.lastMessage, required this.lastMessageTime});
+  const ChatListTile({super.key,required this.userName, required this.lastMessage, required this.lastMessageTime, this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(10.0),
       child: ListTile(
+        onTap: onTap,
         tileColor: const Color.fromARGB(255, 147, 120, 129),
         leading: CircleAvatar(
           backgroundColor: Colors.deepOrangeAccent,
