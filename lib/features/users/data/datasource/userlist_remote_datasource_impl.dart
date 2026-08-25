@@ -16,4 +16,22 @@ class UserlistRemoteDatasourceImpl extends UserlistRemoteDatasource {
       throw Exception("Error is : $e");
     }
   }
+
+  @override
+Future<AppUser?> getUserById(String uid) async {
+  try {
+    final doc = await _firestore
+        .collection('users')
+        .doc(uid)
+        .get();
+
+    if (!doc.exists) {
+      return null;
+    }
+
+    return AppUserModel.fromMap(doc.data()!);
+  } catch (e) {
+    throw Exception("Failed to fetch user: $e");
+  }
+}
 }

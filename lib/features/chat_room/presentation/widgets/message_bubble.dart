@@ -21,7 +21,7 @@ class MessageBubble extends StatelessWidget {
         final message = messageList[index];
         final isMe = message.senderId == currentUser.uid;
         String formattedTime = DateFormat(
-          'dd MMM, yyyy • hh:mm a',
+          'dd MMM • hh:mm a',
         ).format(message.sendTime);
         return Align(
           alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
@@ -31,6 +31,7 @@ class MessageBubble extends StatelessWidget {
               children: [
                 //time
                 Text(formattedTime),
+                SizedBox(height: 8,),
                 //message bubble
                 Container(
                   padding: EdgeInsets.all(10.0),

@@ -2,8 +2,8 @@ import 'package:chat_app/features/auth/domain/entities/app_user.dart';
 import 'package:chat_app/features/chat_room/presentation/blocs/chat_room_bloc/chat_room_bloc.dart';
 import 'package:chat_app/features/chat_room/presentation/blocs/chat_room_bloc/chat_room_bloc_event.dart';
 import 'package:chat_app/features/chat_room/presentation/blocs/chat_room_bloc/chat_room_bloc_state.dart';
+import 'package:chat_app/features/chat_room/presentation/widgets/message_bubble.dart';
 import 'package:chat_app/features/chat_room/presentation/widgets/message_textfield.dart';
-import 'package:chat_app/shared/show_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -24,6 +24,17 @@ class _ChatScreenState extends State<ChatScreen> {
     super.dispose();
     messageController.dispose();
   }
+
+  @override
+void initState() {
+  super.initState();
+
+  context.read<ChatRoomBloc>().add(
+    MessageFetchEvent(
+      roomId: widget.roomId,
+    ),
+  );
+}
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +79,32 @@ class _ChatScreenState extends State<ChatScreen> {
           child: Column(
             children: [
               //messages
-              Expanded(child: Text("Masseges")),
+              Expanded(
+                child: BlocBuilder<ChatRoomBloc,ChatRoomBlocState>(
+                  builder: (context, state) {
+                  if (state is ChatRoomLoadingState) {
+                    return const Center(
+                      child: CircularProgressIndicator(),
+                      );
+                  }
+                  if (state is ChatRoomLoadedState) {
+                    final messages = state.messages;
+                    if(messages.isEmpty){
+                      return Center(child: Text("Start a new Conversation!"),);
+                    }
+                    return MessageBubble(messageList: messages, 
+                    currentUser: widget.currentUser);
+                    }
+                  if (state is ChatRoomErrorState) {
+                     return Center(
+                       child: Text(state.errorMsg),
+                      );
+                   }
+                  return Center(child: Text("Some Error Occured"),);
+                    },
+                    ),
+              ),
+
               //message send input box
               MessageTextfield(
                 messageController: messageController,

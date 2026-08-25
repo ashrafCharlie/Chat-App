@@ -44,6 +44,11 @@ class _ChatScreenState extends State<ChatListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: Text("Chats",style: TextStyle(color: Colors.white),),
+        centerTitle: true,
+        backgroundColor: Colors.purple.shade200,
+      ),
       floatingActionButton:GestureDetector(
         onTap: (){
           Navigator.push(context, MaterialPageRoute(builder:(context) => BlocProvider(
@@ -87,17 +92,47 @@ class _ChatScreenState extends State<ChatListScreen> {
                       return ListView.builder(
                         itemCount: chatlist.length,
                         itemBuilder: (context, index) {
-                          final chat = chatlist[index];
-                          return ChatListTile(
-                            onTap:() {
-                              // Navigator.push(context, MaterialPageRoute(builder: ChatRoomRoute(roomId: chat.roomId, currentUser: widget.currentUser, selectedUser: )));
-                            } ,
-                            userName: widget.currentUser.name,
-                            lastMessage: chat.lastMessage,
-                            lastMessageTime: chat.lastMessageTime,
+                    final chat = chatlist[index];
+
+                    final otherUserId = chat.participants.firstWhere(
+                      (id) => id != widget.currentUser.uid,
+                    );
+
+                    return FutureBuilder(
+                      future: context.read<UserlistRepo>().getUserById(otherUserId),
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState == ConnectionState.waiting) {
+                          return const ListTile(
+                            title: Text("Loading..."),
                           );
-                        },
+                        }
+                        final otherUser = snapshot.data;
+
+                        if (otherUser == null) {
+                          return Center(child: Text("Some Error Occured"),);
+                        }
+
+                        return ChatListTile(
+                          onTap: () async {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => ChatRoomRoute(
+                                  roomId: chat.roomId,
+                                  currentUser: widget.currentUser,
+                                  selectedUser: otherUser,
+                                ),
+                              ),
+                            );
+                          },
+                          userName: otherUser.name,
+                          lastMessage: chat.lastMessage,
+                          lastMessageTime: chat.lastMessageTime,
                         );
+                       },
+                      );
+                    },
+                  );
                     }else{
                       return Center(child: Text("Some error occured"),);
                     }

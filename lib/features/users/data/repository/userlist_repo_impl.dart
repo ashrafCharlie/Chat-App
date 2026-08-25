@@ -9,4 +9,9 @@ class UserlistRepoImpl extends UserlistRepo {
   Stream<List<AppUser>> fetchAllUser(String currentUserId) {
     return remote.fetchAllUser(currentUserId);
   }
+
+ @override
+Future<AppUser?> getUserById(String uid) {
+  return remote.getUserById(uid);
+}
 }
