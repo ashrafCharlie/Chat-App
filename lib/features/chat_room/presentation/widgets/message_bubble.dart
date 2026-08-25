@@ -30,7 +30,9 @@ class MessageBubble extends StatelessWidget {
             child: Column(
               children: [
                 //time
-                Text(formattedTime),
+                Text(formattedTime,style: TextStyle(
+                  fontSize: 10.0,
+                ),),
                 SizedBox(height: 8,),
                 //message bubble
                 Container(

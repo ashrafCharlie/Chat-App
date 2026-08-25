@@ -112,7 +112,7 @@ void initState() {
                   final message = messageController.text.trim();
                   if (message.isEmpty) return;
                   messageController.clear();
-                  context.read<ChatRoomBloc>()..add(
+                  context.read<ChatRoomBloc>().add(
                     MessageSendEvent(
                       message: message,
                       receiverId: widget.receiver.uid,

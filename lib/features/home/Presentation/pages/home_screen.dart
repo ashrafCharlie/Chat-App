@@ -48,7 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
       BlocProvider(
         create: (context) => ChatListBloc(chatListRepo: context.read<ChatListRepo>()),
         child: ChatListScreen(currentUser:currentUser! ,)),
-      ProfileScreen(),
+      ProfileScreen(currentUser: currentUser!,),
       SettingScreen(),
     ];
     return SafeArea(

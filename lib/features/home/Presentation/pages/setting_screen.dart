@@ -41,15 +41,14 @@ class SettingScreen extends StatelessWidget {
                   },
                 ),
               ),
-              icon: Icon(Icons.logout, color: Colors.black, size: 30),
-              label: Text("Logout here", style: TextStyle(fontSize: 30,color: Colors.black)),
+              icon: Icon(Icons.logout, color: Colors.black, size: 20),
+              label: Text("Logout here", style: TextStyle(fontSize: 20,color: Colors.black)),
             ),
            
            Padding(
-             padding: const EdgeInsets.all(10.0),
+             padding: const EdgeInsets.only(left:15.0,right: 200,top: 10,bottom: 10),
              child: Divider(
               color: Colors.grey,
-              
              ),
            ),
         
@@ -67,12 +66,12 @@ class SettingScreen extends StatelessWidget {
               },
               icon: Icon(
                 Icons.delete,
-                 color: Colors.black, size: 30,
+                 color: Colors.black, size: 20,
               ),
               label: Text(
                 "Delete Account Here",
               style: TextStyle(
-                fontSize: 30,
+                fontSize: 20,
                 color: Colors.black
                 ),
               ),

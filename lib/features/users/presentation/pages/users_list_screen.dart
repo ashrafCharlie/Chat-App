@@ -1,6 +1,5 @@
 import 'package:chat_app/features/auth/domain/entities/app_user.dart';
-import 'package:chat_app/features/chat_room/presentation/pages/chat_room_route.dart';
-import 'package:chat_app/features/chat_room/presentation/pages/chat_room_screen.dart';
+import 'package:chat_app/features/chat_room/presentation/utils/chat_room_route.dart';
 import 'package:chat_app/features/chat_room/presentation/utils/chat_utils.dart';
 import 'package:chat_app/features/users/presentation/cubit/user_list_cubit.dart';
 import 'package:chat_app/features/users/presentation/cubit/user_list_cubit_state.dart';

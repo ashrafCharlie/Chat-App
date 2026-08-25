@@ -11,11 +11,7 @@ class ChatListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-        String formattedTime = lastMessageTime != null
-                              ? DateFormat(
-                                  ' hh:mm a, dd MMM',
-                                ).format(lastMessageTime!)
-                              : "just now";
+     String formattedTime = lastMessageTime != null? DateFormat(' hh:mm a, dd MMM',).format(lastMessageTime!): "just now";
     return Padding(
       padding: const EdgeInsets.all(10.0),
       child: ListTile(
@@ -27,12 +23,16 @@ class ChatListTile extends StatelessWidget {
             fontWeight: FontWeight.bold,
           ),),
         ),
-        title: Text(userName),
+        title: Text(userName,style: TextStyle(
+          fontWeight: FontWeight.bold,
+        ),),
         subtitle: Row(
           children: [
-            Text(lastMessage),
+            Text(lastMessage,),
             SizedBox(width: 20.0,),
-            Text(formattedTime)
+            Text(formattedTime,style: TextStyle(
+              fontSize: 12.0
+            ),)
           ],
         ),
       ),

@@ -3,7 +3,7 @@ import 'package:chat_app/features/chat_list/presentation/bloc/cha_list_bloc.dart
 import 'package:chat_app/features/chat_list/presentation/bloc/chat_list_bloc_event.dart';
 import 'package:chat_app/features/chat_list/presentation/bloc/chat_list_bloc_state.dart';
 import 'package:chat_app/features/chat_list/presentation/widgets/chat_list_tile.dart';
-import 'package:chat_app/features/chat_room/presentation/pages/chat_room_route.dart';
+import 'package:chat_app/features/chat_room/presentation/utils/chat_room_route.dart';
 import 'package:chat_app/features/users/domain/repository/userlist_repo.dart';
 import 'package:chat_app/features/users/presentation/cubit/user_list_cubit.dart';
 import 'package:chat_app/features/users/presentation/pages/users_list_screen.dart';
