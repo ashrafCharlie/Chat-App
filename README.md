@@ -1,17 +1,39 @@
-# chat_app
+#  Chat App
 
-A new Flutter project.
+A simple real-time **one-to-one chat application** built with **Flutter and Firebase**.
+This project was created to practice real-world Flutter development with **Clean Architecture, BLoC/Cubit, Firebase Authentication, and Cloud Firestore**.
 
-## Getting Started
+##  Screenshots
 
-This project is a starting point for a Flutter application.
+> Screenshots will be added soon.
 
-A few resources to get you started if this is your first Flutter project:
+##  Features
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+*  Email & Password Authentication
+*  Google Sign-In
+*  View Users
+*  Start a New Chat
+*  Real-time One-to-One Messaging
+*  Chat List
+*  Message Time
+*  User Profile
+*  Reopen Existing Conversations
+*  Feature-first Clean Architecture
+*  BLoC & Cubit
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+##  Tech Stack
+
+* Flutter
+* Dart
+* Firebase authentication
+* Cloud firestore
+* Flutter BLoC
+* Cubit
+* Equatable
+* Google sign-in
+* Intl
+* Curved navigation bar
+
+## 🔗 Repository
+
+[GitHub Repository](https://github.com/ashrafCharlie/Chat-App)
